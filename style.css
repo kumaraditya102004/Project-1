@@ -1,0 +1,382 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #9e7ddc, #bc97d9);
+    font-family: "Poppins", serif;
+    overflow: hidden;
+}
+
+.mainBox{
+    height: 100%;
+    max-height: 600px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #1a2344, #8a4dad);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+}
+
+.mainBox1 img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.weather{
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.ForeCasts{
+   font-size: 50px;
+   font-weight: 300;
+   color: #DDB130;
+}
+
+.start, .homeBtn {
+    height: 40px;
+    width: 150px;
+    border-radius: 20px;
+    background-color: #DDB130;
+    color: black;
+    border: none;
+    outline: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.start:hover, .homeBtn:hover {
+    background: #f4c842;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(221, 177, 48, 0.4);
+}
+
+.start:active, .homeBtn:active {
+    transform: scale(0.98);
+}
+
+
+.dateTimeBox {
+    width: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(221, 177, 48, 0.2);
+}
+
+.dateTime {
+    font-size: 13px;
+    color: #DDB130;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 3px 0;
+}
+
+#currentDate {
+    font-size: 14px;
+    color: #e0e0e0;
+    font-weight: 400;
+}
+
+#currentTime {
+    font-size: 18px;
+    font-weight: 600;
+    color: #DDB130;
+}
+
+
+.mainBox2 {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-top: 15px;
+}
+
+.header {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.searchBox{
+    height: 40px;
+    width: 280px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.searchBox input{
+    width: 230px;
+    height: 40px;
+    outline: none;
+    border-radius: 8px;
+    padding-left: 10px;
+    border: none;
+    font-family: "Poppins", serif;
+    font-size: 14px;
+}
+
+.searchBox input::placeholder {
+    color: #999;
+}
+
+.img{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img img{
+    width: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.img img:hover {
+    transform: scale(1.1);
+}
+
+.unitToggle {
+    height: 40px;
+    padding: 0 15px;
+    background-color: rgba(221, 177, 48, 0.8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.unitToggle:hover {
+    background-color: #DDB130;
+    transform: scale(1.05);
+}
+
+#weatherContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loadingSpinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #DDB130;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 20px 0;
+}
+
+.loadingSpinner.inactive {
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.iconBox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 15px 0;
+}
+
+.iconBox img{
+    width: 150px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.iconBox p {
+    text-transform: capitalize;
+    margin-top: 10px;
+    font-size: 16px;
+    color: #e0e0e0;
+}
+
+.tempBox{
+    text-align: center;
+    margin: 15px 0;
+}
+
+#temp{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 60px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+#city{
+    font-size: 28px;
+    font-weight: 400;
+    color: #DDB130;
+    margin: 5px 0;
+}
+
+.feelsLike {
+    font-size: 14px;
+    color: #b8b8b8;
+    margin-top: 5px;
+}
+
+.extraDetails{
+    width: 280px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.weatherDetail {
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.detailLabel {
+    font-size: 12px;
+    color: #b8b8b8;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detailValue {
+    font-size: 18px;
+    font-weight: 600;
+    color: #DDB130;
+}
+
+.recentCities {
+    width: 280px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.recentLabel {
+    font-size: 12px;
+    color: #b8b8b8;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recentCitiesList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.recentCity {
+    background: rgba(221, 177, 48, 0.3);
+    color: #DDB130;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(221, 177, 48, 0.5);
+}
+
+.recentCity:hover {
+    background: rgba(221, 177, 48, 0.6);
+    transform: translateY(-2px);
+}
+
+
+.mainBox3 h1 {
+    font-size: 80px;
+    font-weight: 700;
+    color: #DDB130;
+    margin-bottom: 10px;
+}
+
+.mainBox3 p:nth-child(2) {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+#info {
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #d0d0d0;
+    max-width: 300px;
+}
+
+.inactive{
+    display: none !important;
+}
+
+
+@media (max-width: 480px) {
+    .mainBox {
+        width: 95vw;
+        max-height: 90vh;
+        border-radius: 15px;
+    }
+
+    .searchBox {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    #temp {
+        font-size: 48px;
+    }
+
+    #city {
+        font-size: 22px;
+    }
+
+    .extraDetails {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .weather, .ForeCasts {
+        font-size: 40px;
+    }
+
+    .start, .homeBtn {
+        width: 130px;
+        height: 38px;
+    }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    
+    <div class="mainBox mainBox1">
+      <img src="image/drizzle.png" alt="Weather Icon" />
+      <h1 class="weather">Weather</h1>
+      <h2 class="ForeCasts">ForeCasts</h2>
+      <button class="start">Get Started</button>
+    </div>
+
+    
+    <div class="mainBox mainBox2 inactive">
+      <div class="dateTimeBox">
+        <p id="currentDate" class="dateTime">Date</p>
+        <p id="currentTime" class="dateTime">Time</p>
+      </div>
+
+      <div class="header">
+        <div class="searchBox">
+          <input type="text" placeholder="Enter your city" id="inputfield" />
+          <div class="img"><img src="image/search.png" id="searchIcon" alt="Search" /></div>
+        </div>
+        <button class="unitToggle" id="unitToggle" title="Toggle between Celsius and Fahrenheit">°C | °F</button>
+      </div>
+
+      <div id="loadingSpinner" class="loadingSpinner inactive"></div>
+
+      <div id="weatherContent">
+        <div class="iconBox">
+          <img src="image/clear.png" id="icon" alt="Weather Icon" />
+          <p id="desc">description</p>
+        </div>
+
+        <div class="tempBox">
+          <h1 id="temp">0°C</h1>
+          <h3 id="city">New Delhi</h3>
+          <p id="feelsLike" class="feelsLike">Feels like 0°C</p>
+        </div>
+
+        <div class="extraDetails">
+          <div class="weatherDetail">
+            <p class="detailLabel">Wind</p>
+            <p id="windSpeed" class="detailValue">0 km/h</p>
+          </div>
+          <div class="weatherDetail">
+            <p class="detailLabel">Humidity</p>
+            <p id="humidityper" class="detailValue">0%</p>
+          </div>
+          <div class="weatherDetail">
+            <p class="detailLabel">Pressure</p>
+            <p id="pressure" class="detailValue">0 mb</p>
+          </div>
+        </div>
+
+        <div class="recentCities">
+          <p class="recentLabel">Recent Searches:</p>
+          <div id="recentCitiesList" class="recentCitiesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mainBox mainBox3 inactive">
+      <h1>404</h1>
+      <p>City Not Found</p>
+      <p id="info">
+        The city you're looking for doesn't exist. Please check the spelling and try again.
+      </p>
+      <button class="homeBtn">Go Back</button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
